@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 유승아 웹사이트</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- index.html, login.html과 동일한 따뜻한 한글 폰트(Gowun Dodum) 및 기본 폰트 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 통일된 따뜻한 크림빛 캔버스 질감 및 빈티지 꽃무늬 카메라 색감 */
+        body {
+            background-color: #FAF6EE; /* 따뜻한 크림 화이트 배경 */
+            background-image: radial-gradient(#E8DEC8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #4A3B32;
+            font-family: 'Gowun Dodum', 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #C85A48; /* 따뜻한 코랄/테라코타 레드 */
+        }
+
+        /* 빈티지 카메라 테마 카드 */
+        .vintage-card {
+            background-color: #FFFDF9;
+            border: 2px solid #EADBC8;
+            box-shadow: 0 10px 25px rgba(74, 59, 50, 0.08);
+        }
+
+        /* 로그아웃 버튼 스타일 (카메라 하단 코랄 레드 포인트) */
+        .logout-btn {
+            background-color: #C85A48;
+            color: #FFFFFF;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .logout-btn:hover {
+            background-color: #B24938;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(200, 90, 72, 0.3);
+        }
+
+        /* 앨범 바로가기 버튼 스타일 (빈티지 골드 포인트) */
+        .album-btn {
+            background-color: #E5A93B;
+            color: #3D2B1F;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .album-btn:hover {
+            background-color: #D4942A;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(229, 169, 59, 0.35);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center py-10 px-4">
+
+    <!-- 상단 홈으로 돌아가기 작은 버튼 -->
+    <div class="w-full max-w-md mb-4 text-left">
+        <a href="/" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFFDF9] border border-[#EADBC8] text-xs font-bold text-[#6E5A4F] hover:bg-[#F3E9D8] transition shadow-sm">
+            <span>🏠</span>
+            <span>유승아 웹사이트 홈으로</span>
+        </a>
+    </div>
+
+    <!-- 메인 마이페이지 카드 -->
+    <main class="w-full max-w-md vintage-card rounded-3xl p-8 sm:p-10">
+
+        <!-- 동일한 꽃무늬 빈티지 카메라 일러스트 배지 -->
+        <div class="inline-block mb-4 p-3 rounded-3xl bg-[#FAF6EE] border-2 border-[#EADBC8] shadow-sm">
+            <svg width="84" height="56" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+                <!-- 상단 다이얼 및 셔터 -->
+                <rect x="20" y="8" width="18" height="8" rx="2" fill="#E5A93B" stroke="#8C5828" stroke-width="2"/>
+                <rect x="46" y="10" width="10" height="6" rx="1.5" fill="#E27D88" stroke="#8C5828" stroke-width="2"/>
+                <rect x="86" y="9" width="14" height="7" rx="2" fill="#E5A93B" stroke="#8C5828" stroke-width="2"/>
+                <!-- 카메라 상단 블루 띠 -->
+                <path d="M12 22C12 18.6863 14.6863 16 18 16H102C105.314 16 108 18.6863 108 22V28H12V22Z" fill="#4A89AC" stroke="#8C5828" stroke-width="2"/>
+                <!-- 뷰파인더 -->
+                <rect x="86" y="19" width="14" height="6" rx="1" fill="#1E293B" stroke="#E5A93B" stroke-width="1.5"/>
+                <!-- 카메라 바디 -->
+                <rect x="12" y="28" width="96" height="36" fill="#FAF6EE" stroke="#8C5828" stroke-width="2"/>
+                <!-- 카메라 하단 코랄 레드 띠 -->
+                <path d="M12 64H108V68C108 71.3137 105.314 74 102 74H18C14.6863 74 12 71.3137 12 68V64Z" fill="#D95D5D" stroke="#8C5828" stroke-width="2"/>
+                <!-- 꽃무늬 장식 -->
+                <circle cx="28" cy="40" r="6" fill="#F29CB0"/>
+                <circle cx="28" cy="40" r="2.5" fill="#E5A93B"/>
+                <circle cx="22" cy="53" r="4" fill="#F6C85F"/>
+                <path d="M33 46C36 48 38 52 36 55" stroke="#5A9E7C" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="92" cy="42" r="6.5" fill="#F29CB0"/>
+                <circle cx="92" cy="42" r="2.5" fill="#C85A48"/>
+                <circle cx="97" cy="54" r="4.5" fill="#4A89AC"/>
+                <path d="M84 48C81 51 81 55 83 57" stroke="#5A9E7C" stroke-width="2" stroke-linecap="round"/>
+                <!-- 중앙 렌즈 -->
+                <circle cx="60" cy="46" r="17" fill="#E5A93B" stroke="#8C5828" stroke-width="2"/>
+                <circle cx="60" cy="46" r="13" fill="#FAF6EE" stroke="#C85A48" stroke-width="1.5"/>
+                <circle cx="60" cy="46" r="9.5" fill="#23395B"/>
+                <circle cx="57" cy="43" r="2.5" fill="#FFFFFF" fill-opacity="0.6"/>
+            </svg>
+        </div>
+
+        <!-- 가족 인증 배지 -->
+        <div class="mb-3">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#E1F0F7] text-[#2C5E7A] text-xs font-bold border border-[#4A89AC]/30">
+                🌸 유승아 가족 멤버 인증 완료
+            </span>
+        </div>
+
+        <!-- 기존 <h1>{{ name }}님 환영합니다!</h1> 구조 유지 (Flask의 username 변수도 함께 호환되도록 처리) -->
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+            {{ name or username }}님 환영합니다!
+        </h1>
+
+        <!-- 기존 <p>로그인이 정상적으로 완료되었습니다.</p> 구조 유지 -->
+        <p class="text-sm sm:text-base text-[#6E5A4F] mb-6 leading-relaxed">
+            로그인이 정상적으로 완료되었습니다.<br>
+            오늘도 유승아와 함께 따뜻하고 소중한 추억을 남겨보세요 🌷
+        </p>
+
+        <!-- 아기자기한 가족 공간 안내 박스 -->
+        <div class="p-4 rounded-2xl bg-[#FAF6EE] border border-[#EADBC8] mb-6 text-xs sm:text-sm text-[#5C493E] space-y-1.5">
+            <p class="font-bold text-[#8C5828]">📷 지금 이용할 수 있는 가족 앨범 기능</p>
+            <p>동영상 · 사진 시기별 정리 및 일상 스토리 작성</p>
+        </div>
+
+        <!-- 버튼 영역: 메인 앨범 바로가기 & 기존 <a href="/logout">로그아웃</a> 유지 -->
+        <div class="space-y-3">
+            <a href="/"
+               class="album-btn w-full py-3.5 rounded-full font-bold text-base shadow-md block border-2 border-[#FFFDF9]">
+                유승아 추억 앨범 보러가기 ✨
+            </a>
+
+            <a href="/logout"
+               class="logout-btn w-full py-3 rounded-full font-bold text-sm shadow-sm block border-2 border-[#FFFDF9]">
+                로그아웃
+            </a>
+        </div>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="mt-8 text-xs text-[#8C7A6B]">
+        <p>© 유승아 웹사이트 · 우리 가족만의 비밀 추억 앨범 💐</p>
+    </footer>
+
+</body>
+
+</html>
